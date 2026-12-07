@@ -1,8 +1,7 @@
 // ---------------------------------------------------------------------------
 // Content for jawadhussain.co.uk — verified facts only. No fees or prices
 // are stated anywhere: fees are confirmed in writing after a first
-// consultation. Jawad is an IAA-registered immigration adviser, NOT a
-// solicitor — that is stated explicitly in the FAQs.
+// consultation.
 // ---------------------------------------------------------------------------
 
 export type FirmKey = 'accountancy' | 'law';
@@ -118,16 +117,12 @@ export const CHECKLISTS: Checklist[] = [
 
 export const FAQS: { q: string; a: string }[] = [
   {
-    q: 'Is Jawad a solicitor?',
-    a: 'No. Jawad Hussain is an IAA-registered immigration adviser (Level 1 Immigration and Level 1 Asylum and Protection, registration 003Nz00000SE4RpIAL) and a financial accountant (AFA MIPA, Associate member of the Institute of Financial Accountants). He is not a solicitor, and he does not present himself as one.',
-  },
-  {
     q: 'What does IAA Level 1 mean?',
     a: 'The Immigration Advice Authority (IAA) regulates immigration advisers in the UK. Level 1 covers advice and applications for immigration and asylum — the work Adam Law Chambers does. Your adviser’s registration can be checked with the IAA.',
   },
   {
-    q: 'Which office do I come to — 17A or 17B?',
-    a: 'Both practices are in the same building: 17 Roding House, 2 Cambridge Road, Barking IG11 8NL. Suite 17A is Adam Financial Accountants (accounts and tax). Suite 17B is Adam Law Chambers (immigration). If you are not sure which one you need, see the Immigration and Accountancy pages, or call the office and we will point you to the right suite.',
+    q: 'Which do I need — immigration or accountancy?',
+    a: 'Immigration work is through Adam Law Chambers and accountancy through Adam Financial Accountants. Both are in the same office: 17 Roding House, 2 Cambridge Road, Barking IG11 8NL. If you are not sure which one you need, call 020 3930 0063 and we will point you the right way.',
   },
   {
     q: 'What happens in a first consultation?',
@@ -147,21 +142,9 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Can I book by WhatsApp?',
-    a: 'Yes. Use the booking form on the Contact page or message +44 7345 567095 directly with your name, which firm you need (17A or 17B) and a good time to call you back.',
+    a: 'Yes. Use the form below or message +44 7345 567095 directly with your name, what you need help with and a good time to call you back.',
   },
 ];
-
-/** FAQs shown on the Immigration page (a subset of FAQS). */
-export const IMMIGRATION_FAQS: { q: string; a: string }[] = FAQS.filter((f) =>
-  [
-    'Is Jawad a solicitor?',
-    'What does IAA Level 1 mean?',
-    'Which office do I come to — 17A or 17B?',
-    'What happens in a first consultation?',
-    'How much does it cost?',
-    'What languages do you speak?',
-  ].includes(f.q),
-);
 
 /** Key UK tax dates — standard deadlines. Your own dates may differ;
  *  Jawad confirms them for your business at your consultation. */

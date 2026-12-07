@@ -5,7 +5,7 @@ import { CONTACT, LANGUAGES, FIRMS } from '@/lib/site';
 
 /**
  * Booking form. No fake submit: it composes a real WhatsApp message
- * (to the firm's own number) and a real email, from what the visitor typed.
+ * (to the office's own number) from what the visitor typed.
  */
 export function BookingForm() {
   const [name, setName] = useState('');
@@ -17,16 +17,16 @@ export function BookingForm() {
 
   const firmLabel =
     firm === 'accountancy'
-      ? `${FIRMS.accountancy.name} (Suite 17A)`
+      ? `${FIRMS.accountancy.name} — Accountancy`
       : firm === 'law'
-        ? `${FIRMS.law.name} (Suite 17B)`
-        : 'Both firms (Suites 17A and 17B)';
+        ? `${FIRMS.law.name} — Immigration`
+        : 'Both firms';
 
   const text = useMemo(() => {
     const lines = [
       'Hello, I would like to book a consultation with Jawad Hussain.',
       `Name: ${name || '(your name)'}`,
-      `Firm: ${firmLabel}`,
+      `Service: ${firmLabel}`,
       `Preferred language: ${language}`,
       `Preferred day: ${day}`,
       `Preferred time: ${time}`,
@@ -36,9 +36,6 @@ export function BookingForm() {
   }, [name, firmLabel, language, day, time, message]);
 
   const whatsappUrl = `https://wa.me/447345567095?text=${encodeURIComponent(text)}`;
-  const mailtoUrl = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
-    `Consultation request — ${name || 'new enquiry'}`,
-  )}&body=${encodeURIComponent(text)}`;
 
   const input =
     'w-full border-2 border-ink bg-white px-3 py-2.5 text-sm font-semibold outline-none focus:border-wine';
@@ -52,12 +49,12 @@ export function BookingForm() {
             <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Contact us</p>
             <h2 className="mt-2 text-3xl sm:text-5xl">Tell us what you need. We will call you back.</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-white/80">
-              Fill in the form and send it by WhatsApp or email — it goes straight to the office with
+              Fill in the form and send it by WhatsApp — it goes straight to the office with
               everything already written out. Or call {CONTACT.phoneDisplay} directly, {CONTACT.hours}.
             </p>
             <ul className="mt-6 space-y-3 text-sm leading-relaxed text-white/85">
               <li><strong className="text-gold">1.</strong> We confirm your appointment and the fixed fee in writing.</li>
-              <li><strong className="text-gold">2.</strong> You bring your documents (see the checklists above).</li>
+              <li><strong className="text-gold">2.</strong> You bring your documents to the consultation.</li>
               <li><strong className="text-gold">3.</strong> Jawad explains your options honestly — including when an application is not the right step.</li>
             </ul>
           </div>
@@ -72,11 +69,11 @@ export function BookingForm() {
                 <input id="bk-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" className={input} />
               </div>
               <div>
-                <label htmlFor="bk-firm" className={label}>Which firm?</label>
+                <label htmlFor="bk-firm" className={label}>What do you need?</label>
                 <select id="bk-firm" value={firm} onChange={(e) => setFirm(e.target.value as typeof firm)} className={input}>
-                  <option value="law">{FIRMS.law.name} (17B)</option>
-                  <option value="accountancy">{FIRMS.accountancy.name} (17A)</option>
-                  <option value="both">Both firms</option>
+                  <option value="law">{FIRMS.law.name} — Immigration</option>
+                  <option value="accountancy">{FIRMS.accountancy.name} — Accountancy</option>
+                  <option value="both">Both</option>
                 </select>
               </div>
               <div>
@@ -117,12 +114,6 @@ export function BookingForm() {
                 className="bg-wine px-5 py-3 text-sm font-black uppercase tracking-wide text-white hover:bg-wine-deep"
               >
                 Send via WhatsApp
-              </a>
-              <a
-                href={mailtoUrl}
-                className="border-2 border-ink px-5 py-3 text-sm font-black uppercase tracking-wide hover:bg-smoke"
-              >
-                Send via email
               </a>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-ink/60">

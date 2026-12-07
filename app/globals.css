@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-/* Jawad Hussain — simple five-page site.
+/* Jawad Hussain — simple single-page site.
    Tailwind v4 theme. Clean straight headings — no curved or arched styles.
-   Navy = Suite 17A (accountancy). Burgundy = Suite 17B (law). Gold = accent.
+   Navy = accountancy. Burgundy = immigration. Gold = accent.
    Logo is the name "Jawad Hussain" only — no monogram anywhere. */
 @theme {
   --color-navy: #0f2440;
@@ -19,7 +19,8 @@
   --color-line: #e3e1dc;
 
   --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  --font-display: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-display: Georgia, "Times New Roman", serif;
 
   --shadow-card: 0 1px 3px rgba(15, 36, 64, 0.08), 0 10px 28px rgba(15, 36, 64, 0.08);
   --shadow-hard: 6px 6px 0 0 #0f2440;
@@ -36,10 +37,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Straight, bold headings — no italics, no curves. */
+/* Serif headings — the Split Heritage design uses Georgia for the name,
+   section headings and the logo. Body stays sans. */
 h1, h2, h3 {
+  font-family: var(--font-serif);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   line-height: 1.05;
 }
 

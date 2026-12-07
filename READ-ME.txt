@@ -1,0 +1,52 @@
+JAWAD HUSSAIN — SINGLE-PAGE WEBSITE (2026-12-07)
+=================================================
+Extract this zip into C:\Users\alamg\jawadhussain\  (Replace when asked).
+
+NEW THIS TIME: a gold band under the hero banner that says
+"Your first consultation is free — no obligation. Call 020 3930 0063".
+The photo is NOT touched — it is still the plain image
+public\images\jawad-hussain.png, exactly as it was when it started working.
+
+THE PAGE:
+  Burgundy banner at the top — name, titles, intro, IAA line, photo in
+  a white frame on the right, gold facts strip in its own deeper-burgundy
+  bar along the bottom (7 languages, IAA registered, AFA MIPA, LLM
+  Immigration Law, Barking).
+  Then a GOLD band: your first consultation is free, with the phone number.
+  Then the burgundy/navy split — Immigration left, Accountancy right,
+  with the same side margins as the rest of the page. Both buttons go
+  straight to the firms' own websites in a new tab:
+    Immigration Services  -> https://adamlawchambers.co.uk
+    Accountancy Services  -> https://adamfinancialaccountants.co.uk
+  Then About Jawad, then the CREAM middle section: Qualifications table
+  + "Jawad Can Help You in Different Languages" with all 7 languages.
+  Then the Call / Offices / Hours strip — email Contact@jawadhussain.co.uk,
+  and the address for EACH office (Adam Law Chambers Suite 17B, Adam
+  Financial Accountants Suite 17A). Then the FULL footer in BURGUNDY.
+  The header is NOT sticky — it scrolls away with the page.
+  Page is only about Jawad — no service sections, no FAQ, no booking form.
+
+Files in this zip (copy each to the same folder name):
+  app\page.tsx
+  app\layout.tsx
+  app\sitemap.ts
+  app\globals.css
+  components\Header.tsx
+  components\Footer.tsx
+  lib\site.ts
+  lib\seo.ts
+  public\images\jawad-hussain.png — the photo (unchanged)
+
+IMPORTANT — DELETE these on your PC (a zip cannot delete files):
+  app\about\            (whole folder)
+  app\immigration\      (whole folder)
+  app\accountancy\      (whole folder)
+  app\contact\          (whole folder)
+  components\Checklists.tsx
+  components\Faq.tsx
+  components\BookingForm.tsx
+  components\Portrait.tsx     (no longer used)
+  lib\photo.ts                (no longer used)
+  data\content.ts
+
+Then: delete the .next folder, run npm run build, press Ctrl+F5 once.
